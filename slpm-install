@@ -10,7 +10,6 @@ def get_db_connection():
     return sqlite3.connect("slpm.db")  
 
 def check_dependencies(metadata):  
-    """Check if all dependencies are installed."""  
     conn = get_db_connection()  
     cursor = conn.cursor()  
     missing = []  
@@ -20,6 +19,18 @@ def check_dependencies(metadata):
             missing.append(dep)  
     conn.close()  
     return missing  
+
+# def check_dependencies(metadata):  
+#     """Check if all dependencies are installed."""  
+#     conn = get_db_connection()  
+#     cursor = conn.cursor()  
+#     missing = []  
+#     for dep in metadata["dependencies"]:  
+#         cursor.execute("SELECT name FROM packages WHERE name = ?", (dep,))  
+#         if not cursor.fetchone():  
+#             missing.append(dep)  
+#     conn.close()  
+#     return missing  
 
 def install_package(pkg_path):  
     # Step 1: Extract the package  
@@ -33,8 +44,14 @@ def install_package(pkg_path):
         missing_deps = check_dependencies(metadata)  
         if missing_deps:  
             print(f"Error: Missing dependencies: {', '.join(missing_deps)}")  
-            os.remove("metadata.json")  # Cleanup  
+            print(f"Install them first with: mypkg-install <dep1.mypkg> <dep2.mypkg>")  
+            os.remove("metadata.json")  
             return  
+        # missing_deps = check_dependencies(metadata)  
+        # if missing_deps:  
+        #     print(f"Error: Missing dependencies: {', '.join(missing_deps)}")  
+        #     os.remove("metadata.json")  # Cleanup  
+        #     return  
 
         # Step 3: Extract files to system (e.g., /usr/bin, /usr/share)  
         for file in metadata["files"]:  
