@@ -5,7 +5,8 @@
     "libc6"
   ],
   "files": [
+    "/metadata.json",
     "/usr/bin/hello"
   ],
-  "install_size": 49
+  "install_size": 196
 }
