@@ -1,0 +1,14 @@
+// From "https://www.thelinuxvault.net/linux-package-management/building-a-custom-linux-package-manager-a-step-by-step-guide/"
+
+{  
+  "name": "hello-world",  
+  "version": "1.0.0",  
+  "description": "A simple hello-world program",  
+  "maintainer": "your@email.com",  
+  "dependencies": ["libc6"],  // Example dependency (could be other .mypkg packages)  
+  "files": [  
+    "/usr/bin/hello",  
+    "/usr/share/man/man1/hello.1.gz"  
+  ],  
+  "install_size": 12345  // Size in bytes  
+}  
